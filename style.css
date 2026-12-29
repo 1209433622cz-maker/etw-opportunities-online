@@ -102,6 +102,33 @@ select { appearance: none; border: 0; background: transparent; }
 .select-box select { padding: 0 32px 0 37px; height: 100%; width: 142px; text-overflow: ellipsis; }
 .select-box:nth-child(2) select { width: 140px; }
 .select-box:has(option:not([value=all]):checked) { border-color: #9cbbeb; background: #edf4ff; color: var(--blue); }
+/* Native grouped picker on older browsers, compact alphabetical rows where supported. */
+@supports (appearance: base-select) {
+  .destination-select, .destination-select::picker(select) { appearance: base-select; }
+  .destination-select { display: flex; align-items: center; background: transparent; border: 0; overflow: hidden; white-space: nowrap; }
+  .destination-select::picker-icon { display: none; }
+  .destination-select::picker(select) {
+    width: min(452px, 94vw); max-height: min(480px, 56dvh); overflow-y: auto; overscroll-behavior: contain;
+    padding: 8px; border: 1px solid #d3e0f1; border-radius: 13px; background: white; color: var(--ink);
+    box-shadow: 0 12px 36px #163b6926; scrollbar-width: thin; font: 500 14px/1.4 var(--font);
+  }
+  .destination-select optgroup { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 2px; padding: 6px 0; border-top: 1px solid #e6edf6; }
+  .destination-select optgroup:not(:has(.region-option)) option:first-child { grid-column: 1; }
+  .destination-select option { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 5px 9px; border-radius: 7px; font-weight: 500; white-space: normal; }
+  .destination-select option::checkmark { display: none; }
+  .destination-select option[data-initial]::before { content: attr(data-initial); color: #647fa4; font: 600 12px/1 Arial,sans-serif; width: 12px; }
+  .destination-select > option { margin-bottom: 6px; }
+  .destination-select .region-option { grid-column: 2/-1; justify-self: end; min-height: 31px; color: var(--blue); font-size: 13px; }
+  .destination-select .region-option::after { content: "›"; font: 18px/1 Arial, sans-serif; }
+  .destination-select option:hover { background: #f1f6fc; }
+  .destination-select option:checked { color: var(--blue); background: #e5efff; font-weight: 700; }
+  .destination-select option:focus-visible { outline-offset: -2px; }
+  @media(max-width: 500px) {
+    .destination-select::picker(select) { width: calc(100vw - 32px); font-size: 13px; }
+    .destination-select optgroup { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .destination-select option { min-height: 39px; }
+  }
+}
 .tools { gap: 20px; }
 .results-summary { font-size: 14px; color: var(--muted); }
 .results-summary b { color: var(--blue); font-weight: 700; }
